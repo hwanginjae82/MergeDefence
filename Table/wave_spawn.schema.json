@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "No": {
+        "type": "int"
+      },
+      "Stage": {
+        "type": "int"
+      },
+      "Wave": {
+        "type": "int"
+      },
+      "MonsterId": {
+        "type": "string"
+      },
+      "Count": {
+        "type": "int"
+      },
+      "Delay": {
+        "type": "float"
+      },
+      "Interval": {
+        "type": "float"
+      }
+    },
+    "required": [
+      "No",
+      "Stage",
+      "Wave",
+      "MonsterId",
+      "Count",
+      "Delay",
+      "Interval"
+    ]
+  }
+}

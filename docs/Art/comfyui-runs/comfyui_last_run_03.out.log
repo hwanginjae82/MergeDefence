@@ -1,0 +1,1 @@
+Settings -> Mode=base, Device=cuda:0, Torchscript=enabled

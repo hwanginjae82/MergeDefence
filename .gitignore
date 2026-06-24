@@ -1,0 +1,25 @@
+# Unity generated
+Library/
+Temp/
+Logs/
+obj/
+Build/
+Builds/
+UserSettings/
+
+# Generated Assets
+GeneratedAssets/
+
+# Visual Studio
+.vsconfig
+*.csproj
+*.sln
+*.slnx
+.vs/
+
+# Missing file (meta only)
+Assets/Scripts/Core/Table/Info/Wave_spawnTable.cs
+
+# OS
+.DS_Store
+Thumbs.db

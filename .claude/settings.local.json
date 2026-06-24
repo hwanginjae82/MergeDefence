@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget",
+      "WebSearch",
+      "mcp__unity-mcp__Unity_RunCommand",
+      "mcp__unity-mcp__Unity_GetConsoleLogs",
+      "Bash(cp \"A:/MergeDefence/docs/kingdom_cannon_08_goblin_reference.png\" \"A:/AI/ComfyUI_windows_portable/ComfyUI/input/kingdom_cannon_08_goblin_reference.png\" && echo \"OK\")",
+      "Bash(curl -s http://127.0.0.1:8188/system_stats)"
+    ]
+  }
+}

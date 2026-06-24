@@ -1,0 +1,602 @@
+[
+  {
+    "No": 1001,
+    "Stage": 1,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1002,
+    "Stage": 2,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1003,
+    "Stage": 3,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1004,
+    "Stage": 4,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1005,
+    "Stage": 5,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1006,
+    "Stage": 6,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1007,
+    "Stage": 7,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1008,
+    "Stage": 8,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1009,
+    "Stage": 9,
+    "WaveCount": 5,
+    "IsBossStage": false
+  },
+  {
+    "No": 1010,
+    "Stage": 10,
+    "WaveCount": 5,
+    "IsBossStage": true
+  },
+  {
+    "No": 1011,
+    "Stage": 11,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1012,
+    "Stage": 12,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1013,
+    "Stage": 13,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1014,
+    "Stage": 14,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1015,
+    "Stage": 15,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1016,
+    "Stage": 16,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1017,
+    "Stage": 17,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1018,
+    "Stage": 18,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1019,
+    "Stage": 19,
+    "WaveCount": 6,
+    "IsBossStage": false
+  },
+  {
+    "No": 1020,
+    "Stage": 20,
+    "WaveCount": 6,
+    "IsBossStage": true
+  },
+  {
+    "No": 1021,
+    "Stage": 21,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1022,
+    "Stage": 22,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1023,
+    "Stage": 23,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1024,
+    "Stage": 24,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1025,
+    "Stage": 25,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1026,
+    "Stage": 26,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1027,
+    "Stage": 27,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1028,
+    "Stage": 28,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1029,
+    "Stage": 29,
+    "WaveCount": 7,
+    "IsBossStage": false
+  },
+  {
+    "No": 1030,
+    "Stage": 30,
+    "WaveCount": 7,
+    "IsBossStage": true
+  },
+  {
+    "No": 1031,
+    "Stage": 31,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1032,
+    "Stage": 32,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1033,
+    "Stage": 33,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1034,
+    "Stage": 34,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1035,
+    "Stage": 35,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1036,
+    "Stage": 36,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1037,
+    "Stage": 37,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1038,
+    "Stage": 38,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1039,
+    "Stage": 39,
+    "WaveCount": 8,
+    "IsBossStage": false
+  },
+  {
+    "No": 1040,
+    "Stage": 40,
+    "WaveCount": 8,
+    "IsBossStage": true
+  },
+  {
+    "No": 1041,
+    "Stage": 41,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1042,
+    "Stage": 42,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1043,
+    "Stage": 43,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1044,
+    "Stage": 44,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1045,
+    "Stage": 45,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1046,
+    "Stage": 46,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1047,
+    "Stage": 47,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1048,
+    "Stage": 48,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1049,
+    "Stage": 49,
+    "WaveCount": 9,
+    "IsBossStage": false
+  },
+  {
+    "No": 1050,
+    "Stage": 50,
+    "WaveCount": 9,
+    "IsBossStage": true
+  },
+  {
+    "No": 1051,
+    "Stage": 51,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1052,
+    "Stage": 52,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1053,
+    "Stage": 53,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1054,
+    "Stage": 54,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1055,
+    "Stage": 55,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1056,
+    "Stage": 56,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1057,
+    "Stage": 57,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1058,
+    "Stage": 58,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1059,
+    "Stage": 59,
+    "WaveCount": 10,
+    "IsBossStage": false
+  },
+  {
+    "No": 1060,
+    "Stage": 60,
+    "WaveCount": 10,
+    "IsBossStage": true
+  },
+  {
+    "No": 1061,
+    "Stage": 61,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1062,
+    "Stage": 62,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1063,
+    "Stage": 63,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1064,
+    "Stage": 64,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1065,
+    "Stage": 65,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1066,
+    "Stage": 66,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1067,
+    "Stage": 67,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1068,
+    "Stage": 68,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1069,
+    "Stage": 69,
+    "WaveCount": 11,
+    "IsBossStage": false
+  },
+  {
+    "No": 1070,
+    "Stage": 70,
+    "WaveCount": 11,
+    "IsBossStage": true
+  },
+  {
+    "No": 1071,
+    "Stage": 71,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1072,
+    "Stage": 72,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1073,
+    "Stage": 73,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1074,
+    "Stage": 74,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1075,
+    "Stage": 75,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1076,
+    "Stage": 76,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1077,
+    "Stage": 77,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1078,
+    "Stage": 78,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1079,
+    "Stage": 79,
+    "WaveCount": 12,
+    "IsBossStage": false
+  },
+  {
+    "No": 1080,
+    "Stage": 80,
+    "WaveCount": 12,
+    "IsBossStage": true
+  },
+  {
+    "No": 1081,
+    "Stage": 81,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1082,
+    "Stage": 82,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1083,
+    "Stage": 83,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1084,
+    "Stage": 84,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1085,
+    "Stage": 85,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1086,
+    "Stage": 86,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1087,
+    "Stage": 87,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1088,
+    "Stage": 88,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1089,
+    "Stage": 89,
+    "WaveCount": 13,
+    "IsBossStage": false
+  },
+  {
+    "No": 1090,
+    "Stage": 90,
+    "WaveCount": 13,
+    "IsBossStage": true
+  },
+  {
+    "No": 1091,
+    "Stage": 91,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1092,
+    "Stage": 92,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1093,
+    "Stage": 93,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1094,
+    "Stage": 94,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1095,
+    "Stage": 95,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1096,
+    "Stage": 96,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1097,
+    "Stage": 97,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1098,
+    "Stage": 98,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1099,
+    "Stage": 99,
+    "WaveCount": 14,
+    "IsBossStage": false
+  },
+  {
+    "No": 1100,
+    "Stage": 100,
+    "WaveCount": 14,
+    "IsBossStage": true
+  }
+]

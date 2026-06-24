@@ -1,0 +1,8 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="MonsterInfo" preserve="all"/>
+    <type fullname="StageInfo" preserve="all"/>
+    <type fullname="WaveSpawnInfo" preserve="all"/>
+    <type fullname="UnitInfo" preserve="all"/>
+  </assembly>
+</linker>

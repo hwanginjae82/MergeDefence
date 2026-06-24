@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge Defence — Game Design Document</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #0d0d0d; color: #fff; }
+
+.doc { max-width: 720px; margin: 0 auto; padding: 0 0 80px; }
+
+.hero { background: linear-gradient(160deg, #0a2010 0%, #0d0d0d 60%); padding: 64px 40px 48px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.hero-tag { display: inline-block; background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.3); color: #4ade80; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+.hero-title { font-size: 42px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
+.hero-title span { color: #4ade80; }
+.hero-sub { font-size: 15px; color: #888; margin-top: 12px; line-height: 1.6; max-width: 480px; }
+.hero-meta { display: flex; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
+.meta-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+.meta-value { font-size: 13px; color: #ccc; font-weight: 500; }
+
+.section { padding: 56px 40px 0; }
+.section-label { font-size: 10px; color: #4ade80; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+.section-title { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+.section-desc { font-size: 13px; color: #777; line-height: 1.7; margin-bottom: 32px; }
+
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ov-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; }
+.ov-icon { font-size: 24px; margin-bottom: 10px; }
+.ov-title { font-size: 13px; font-weight: 600; color: #eee; margin-bottom: 4px; }
+.ov-desc { font-size: 12px; color: #666; line-height: 1.6; }
+
+.loop-wrap { display: flex; flex-direction: column; gap: 0; }
+.loop-item { display: flex; align-items: flex-start; gap: 16px; }
+.loop-line { display: flex; flex-direction: column; align-items: center; }
+.loop-dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.loop-connector { width: 2px; height: 28px; background: rgba(255,255,255,0.07); margin: 4px 0; }
+.loop-content { padding-top: 6px; padding-bottom: 24px; }
+.loop-name { font-size: 14px; font-weight: 600; color: #eee; }
+.loop-detail { font-size: 12px; color: #666; margin-top: 3px; line-height: 1.5; }
+
+.ld1 .loop-dot { background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3); }
+.ld2 .loop-dot { background: rgba(245,200,66,0.15); border: 1px solid rgba(245,200,66,0.3); }
+.ld3 .loop-dot { background: rgba(96,165,250,0.15); border: 1px solid rgba(96,165,250,0.3); }
+.ld4 .loop-dot { background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3); }
+.ld5 .loop-dot { background: rgba(251,146,60,0.15); border: 1px solid rgba(251,146,60,0.3); }
+
+.unit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.unit-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px; display: flex; gap: 14px; align-items: flex-start; }
+.unit-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.unit-name { font-size: 13px; font-weight: 600; color: #eee; }
+.unit-role { font-size: 11px; color: #4ade80; margin: 2px 0 6px; }
+.unit-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 9px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 2px 6px; color: #888; }
+
+.upgrade-wrap { display: flex; flex-direction: column; gap: 20px; }
+.upgrade-block { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 20px; }
+.upgrade-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.upgrade-badge { font-size: 10px; padding: 3px 10px; border-radius: 20px; font-weight: 600; letter-spacing: 0.5px; }
+.badge-perm { background: rgba(245,200,66,0.15); color: #f5c842; border: 1px solid rgba(245,200,66,0.3); }
+.badge-temp { background: rgba(96,165,250,0.15); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
+.upgrade-title { font-size: 14px; font-weight: 600; color: #eee; }
+.upgrade-desc { font-size: 12px; color: #666; line-height: 1.6; margin-bottom: 14px; }
+
+.grade-track { display: flex; gap: 6px; align-items: center; }
+.grade-block { flex: 1; border-radius: 6px; padding: 8px 6px; text-align: center; border: 1px solid transparent; }
+.grade-num { font-size: 10px; font-weight: 700; margin-bottom: 3px; }
+.grade-label { font-size: 9px; line-height: 1.3; }
+.gb1 { background: rgba(100,100,120,0.2); border-color: rgba(100,100,120,0.3); color: #aaa; }
+.gb2 { background: rgba(45,106,159,0.2); border-color: rgba(45,106,159,0.4); color: #7ab8e8; }
+.gb3 { background: rgba(79,127,255,0.15); border-color: rgba(79,127,255,0.4); color: #7fb3ff; box-shadow: 0 0 8px rgba(79,127,255,0.2); }
+.gb4 { background: rgba(168,85,247,0.15); border-color: rgba(168,85,247,0.5); color: #c084fc; box-shadow: 0 0 10px rgba(168,85,247,0.3); }
+
+.model-track { display: flex; gap: 8px; }
+.model-block { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 8px; text-align: center; }
+.model-icon { font-size: 20px; margin-bottom: 4px; }
+.model-label { font-size: 9px; color: #666; }
+.model-lv { font-size: 10px; color: #f5c842; font-weight: 600; margin-top: 2px; }
+.model-arrow { color: #333; font-size: 16px; display: flex; align-items: center; }
+
+.enemy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.enemy-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+.enemy-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.enemy-name { font-size: 13px; font-weight: 600; color: #eee; }
+.enemy-trait { font-size: 11px; color: #666; margin-top: 2px; }
+.stat-bar-wrap { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.stat-row { display: flex; align-items: center; gap: 6px; }
+.stat-label { font-size: 9px; color: #555; width: 18px; }
+.stat-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; }
+.stat-fill { height: 100%; border-radius: 2px; }
+
+.stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stage-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 18px; }
+.stage-icon { font-size: 22px; margin-bottom: 10px; }
+.stage-name { font-size: 13px; font-weight: 600; color: #eee; margin-bottom: 4px; }
+.stage-desc { font-size: 12px; color: #666; line-height: 1.6; }
+
+.mono-grid { display: flex; flex-direction: column; gap: 10px; }
+.mono-row { display: flex; gap: 10px; }
+.mono-card { flex: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px; }
+.mono-icon { font-size: 20px; margin-bottom: 8px; }
+.mono-title { font-size: 13px; font-weight: 600; color: #eee; margin-bottom: 4px; }
+.mono-desc { font-size: 11px; color: #666; line-height: 1.6; }
+.mono-items { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.mono-item { font-size: 11px; color: #888; display: flex; gap: 6px; align-items: flex-start; }
+.mono-item::before { content: '·'; color: #4ade80; flex-shrink: 0; }
+
+.sec-divider { margin: 0 40px; height: 1px; background: rgba(255,255,255,0.05); margin-top: 56px; }
+
+.rogue-card { background: rgba(74,222,128,0.04); border: 1px solid rgba(74,222,128,0.15); border-radius: 12px; padding: 20px; }
+.rogue-label { font-size: 10px; color: #4ade80; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.rogue-title { font-size: 15px; font-weight: 600; color: #eee; margin-bottom: 8px; }
+.rogue-desc { font-size: 12px; color: #666; line-height: 1.7; }
+
+.footer { margin: 56px 40px 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+.footer-left { font-size: 11px; color: #333; }
+.footer-right { font-size: 11px; color: #333; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="hero">
+    <div class="hero-tag">Game Design Document v0.1</div>
+    <div class="hero-title">Merge<span> Defence</span></div>
+    <div class="hero-sub">머지 + 웨이브 디펜스 구조의 모바일 게임. 유닛을 합치고, 웨이브를 막고, 스테이지를 클리어하며 성장한다.</div>
+    <div class="hero-meta">
+      <div class="meta-item"><div class="meta-label">플랫폼</div><div class="meta-value">Mobile (Unity)</div></div>
+      <div class="meta-item"><div class="meta-label">개발 규모</div><div class="meta-value">1인 개발</div></div>
+      <div class="meta-item"><div class="meta-label">장르</div><div class="meta-value">Merge · Tower Defence</div></div>
+      <div class="meta-item"><div class="meta-label">업데이트</div><div class="meta-value">스테이지 정기 추가</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <div class="section-title">게임 개요</div>
+    <div class="section-desc">Merge Defense 3D에서 영감을 받은 머지 디펜스 게임. 단순한 조작과 전략적인 유닛 배치로 누구나 즐길 수 있다.</div>
+    <div class="overview-grid">
+      <div class="ov-card"><div class="ov-icon">🎯</div><div class="ov-title">핵심 메카닉</div><div class="ov-desc">같은 유닛을 머지해 강화. 적 웨이브를 막아 스테이지 클리어.</div></div>
+      <div class="ov-card"><div class="ov-icon">📈</div><div class="ov-title">성장 구조</div><div class="ov-desc">인게임 머지 강화 + 영구 레벨업 2가지 성장 레이어.</div></div>
+      <div class="ov-card"><div class="ov-icon">🗺️</div><div class="ov-title">콘텐츠</div><div class="ov-desc">스테이지형 구조. 정기적으로 스테이지를 추가하며 운영.</div></div>
+      <div class="ov-card"><div class="ov-icon">🎲</div><div class="ov-title">로그라이크 요소</div><div class="ov-desc">스테이지 플레이 중 랜덤성을 살짝 추가해 매판 다른 경험.</div></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="section">
+    <div class="section-label">Gameplay</div>
+    <div class="section-title">핵심 루프</div>
+    <div class="section-desc">플레이어가 반복하는 하나의 사이클.</div>
+    <div class="loop-wrap">
+      <div class="loop-item ld1"><div class="loop-line"><div class="loop-dot">📍</div><div class="loop-connector"></div></div><div class="loop-content"><div class="loop-name">스테이지 입장</div><div class="loop-detail">클리어한 스테이지 다음 스테이지에 도전. 난이도는 점진적으로 상승.</div></div></div>
+      <div class="loop-item ld2"><div class="loop-line"><div class="loop-dot">🔀</div><div class="loop-connector"></div></div><div class="loop-content"><div class="loop-name">유닛 자동 소환 + 배치</div><div class="loop-detail">일정 시간마다 랜덤 유닛이 4×4 그리드에 자동 소환. 같은 유닛을 드래그해 머지.</div></div></div>
+      <div class="loop-item ld3"><div class="loop-line"><div class="loop-dot">⚔️</div><div class="loop-connector"></div></div><div class="loop-content"><div class="loop-name">웨이브 방어</div><div class="loop-detail">위에서 아래로 내려오는 적 웨이브를 유닛이 자동 공격. 모든 웨이브 처치 시 클리어.</div></div></div>
+      <div class="loop-item ld4"><div class="loop-line"><div class="loop-dot">🏆</div><div class="loop-connector"></div></div><div class="loop-content"><div class="loop-name">클리어 보상</div><div class="loop-detail">골드 획득. 광고 시청 시 보상 2배. 실패 시 광고로 부활 가능.</div></div></div>
+      <div class="loop-item ld5"><div class="loop-line"><div class="loop-dot">⬆️</div></div><div class="loop-content"><div class="loop-name">영구 업그레이드</div><div class="loop-detail">획득한 골드로 유닛 기본 스펙 영구 강화. 다음 스테이지 도전 준비.</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="section">
+    <div class="section-label">Stage</div>
+    <div class="section-title">스테이지 구조</div>
+    <div class="section-desc">위→아래로 적이 내려오는 구조. 4×4 그리드에 유닛을 배치해 막는다.</div>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="stage-icon">🗺️</div><div class="stage-name">일반 스테이지</div><div class="stage-desc">6웨이브 구성. 플레이타임 1~3분. 다양한 적 조합으로 난이도 점진 상승.</div></div>
+      <div class="stage-card"><div class="stage-icon">💀</div><div class="stage-name">보스 스테이지</div><div class="stage-desc">특정 스테이지마다 등장. 보스는 강한 웨이브 형태. 플레이타임 3~5분.</div></div>
+      <div class="stage-card"><div class="stage-icon">📐</div><div class="stage-name">그리드</div><div class="stage-desc">4×4 (16칸). 화면 하단 플레이어 진영. 유닛 배치 전략이 핵심.</div></div>
+      <div class="stage-card"><div class="stage-icon">🔄</div><div class="stage-name">지속 업데이트</div><div class="stage-desc">스테이지를 정기적으로 추가하며 운영. 콘텐츠 수명 연장.</div></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="section">
+    <div class="section-label">Units</div>
+    <div class="section-title">유닛 구성 (6종)</div>
+    <div class="section-desc">각 유닛은 명확한 역할을 가지며, 적 조합에 따라 최적 배치가 달라진다.</div>
+    <div class="unit-grid">
+      <div class="unit-card"><div class="unit-icon" style="background:#1e2030;">🔫</div><div class="unit-info"><div class="unit-name">기본 대포</div><div class="unit-role">단일 딜</div><div class="unit-tags"><span class="tag">밸런스</span><span class="tag">기준 유닛</span></div></div></div>
+      <div class="unit-card"><div class="unit-icon" style="background:#201a10;">💥</div><div class="unit-info"><div class="unit-name">박격포</div><div class="unit-role">범위 딜 (AoE)</div><div class="unit-tags"><span class="tag">군중형</span><span class="tag">느린 공속</span></div></div></div>
+      <div class="unit-card"><div class="unit-icon" style="background:#101e10;">🚀</div><div class="unit-info"><div class="unit-name">속사포</div><div class="unit-role">빠른 단일 딜</div><div class="unit-tags"><span class="tag">보스 특화</span><span class="tag">빠른 공속</span></div></div></div>
+      <div class="unit-card"><div class="unit-icon" style="background:#101820;">🎯</div><div class="unit-info"><div class="unit-name">저격 대포</div><div class="unit-role">장거리 단일 딜</div><div class="unit-tags"><span class="tag">긴 사거리</span><span class="tag">느린 공속</span></div></div></div>
+      <div class="unit-card"><div class="unit-icon" style="background:#101520;">🧊</div><div class="unit-info"><div class="unit-name">얼음 대포</div><div class="unit-role">CC (슬로우)</div><div class="unit-tags"><span class="tag">이동속도 감소</span><span class="tag">스피더 카운터</span></div></div></div>
+      <div class="unit-card"><div class="unit-icon" style="background:#18101e;">⚡</div><div class="unit-info"><div class="unit-name">번개 대포</div><div class="unit-role">연쇄 딜</div><div class="unit-tags"><span class="tag">멀티 타겟</span><span class="tag">튕김</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="section">
+    <div class="section-label">Upgrade System</div>
+    <div class="section-title">업그레이드 시스템</div>
+    <div class="section-desc">두 개의 독립된 강화 레이어가 서로 다른 성장감을 제공한다.</div>
+    <div class="upgrade-wrap">
+      <div class="upgrade-block">
+        <div class="upgrade-header"><div class="upgrade-badge badge-perm">영구 레벨업</div><div class="upgrade-title">메타 성장</div></div>
+        <div class="upgrade-desc">스테이지 클리어로 얻은 골드로 유닛 기본 스펙을 영구 강화. 스테이지가 끝나도 유지된다. 레벨 구간마다 유닛 모델이 교체되어 시각적 성장감을 준다.</div>
+        <div class="model-track">
+          <div class="model-block"><div class="model-icon">🔫</div><div class="model-label">기본형</div><div class="model-lv">Lv 초반</div></div>
+          <div class="model-arrow">→</div>
+          <div class="model-block"><div class="model-icon">🔫</div><div class="model-label">강화형</div><div class="model-lv">Lv 중반</div></div>
+          <div class="model-arrow">→</div>
+          <div class="model-block"><div class="model-icon">🔫</div><div class="model-label">최종형</div><div class="model-lv">Lv 고레벨</div></div>
+        </div>
+      </div>
+      <div class="upgrade-block">
+        <div class="upgrade-header"><div class="upgrade-badge badge-temp">인게임 머지</div><div class="upgrade-title">스테이지 내 임시 강화</div></div>
+        <div class="upgrade-desc">같은 유닛 2개를 드래그해 머지하면 등급이 올라간다. 스테이지가 끝나면 리셋. 등급에 따라 텍스처·이펙트·파츠가 변화해 시각적으로 구분된다.</div>
+        <div class="grade-track">
+          <div class="grade-block gb1"><div class="grade-num">1–2</div><div class="grade-label">기본</div></div>
+          <div class="grade-block gb2"><div class="grade-num">3–4</div><div class="grade-label">색상 변경</div></div>
+          <div class="grade-block gb3"><div class="grade-num">5–6</div><div class="grade-label">이펙트 추가</div></div>
+          <div class="grade-block gb4"><div class="grade-num">7</div><div class="grade-label">파츠 추가</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="section">
+    <div class="section-label">Enemies</div>
+    <div class="section-title">적 구성 (5종)</div>
+    <div class="section-desc">적의 조합에 따라 유닛 배치 전략이 달라진다.</div>
+    <div class="enemy-grid">
+      <div class="enemy-card"><div class="enemy-icon" style="background:#1e1208;">🪖</div><div><div class="enemy-name">기본 몬스터</div><div class="enemy-trait">보통 속도 · 보통 체력</div><div class="stat-bar-wrap"><div class="stat-row"><div class="stat-label">HP</div><div class="stat-bar"><div class="stat-fill" style="width:50%;background:#f87171;"></div></div></div><div class="stat-row"><div class="stat-label">SPD</div><div class="stat-bar"><div class="stat-fill" style="width:50%;background:#60a5fa;"></div></div></div></div></div></div>
+      <div class="enemy-card"><div class="enemy-icon" style="background:#0e1220;">💨</div><div><div class="enemy-name">스피더</div><div class="enemy-trait">빠름 · 체력 낮음</div><div class="stat-bar-wrap"><div class="stat-row"><div class="stat-label">HP</div><div class="stat-bar"><div class="stat-fill" style="width:25%;background:#f87171;"></div></div></div><div class="stat-row"><div class="stat-label">SPD</div><div class="stat-bar"><div class="stat-fill" style="width:90%;background:#60a5fa;"></div></div></div></div></div></div>
+      <div class="enemy-card"><div class="enemy-icon" style="background:#141414;">🛡️</div><div><div class="enemy-name">탱커</div><div class="enemy-trait">느림 · 체력 매우 높음</div><div class="stat-bar-wrap"><div class="stat-row"><div class="stat-label">HP</div><div class="stat-bar"><div class="stat-fill" style="width:90%;background:#f87171;"></div></div></div><div class="stat-row"><div class="stat-label">SPD</div><div class="stat-bar"><div class="stat-fill" style="width:20%;background:#60a5fa;"></div></div></div></div></div></div>
+      <div class="enemy-card"><div class="enemy-icon" style="background:#1a0a0a;">👾</div><div><div class="enemy-name">군중형</div><div class="enemy-trait">약함 · 대규모 출현</div><div class="stat-bar-wrap"><div class="stat-row"><div class="stat-label">HP</div><div class="stat-bar"><div class="stat-fill" style="width:20%;background:#f87171;"></div></div></div><div class="stat-row"><div class="stat-label">수량</div><div class="stat-bar"><div class="stat-fill" style="width:95%;background:#fb923c;"></div></div></div></div></div></div>
+      <div class="enemy-card" style="grid-column: 1 / -1;"><div class="enemy-icon" style="background:#1a0a1a;">💀</div><div><div class="enemy-name">보스</div><div class="enemy-trait">매우 높은 체력 · 특수 능력 보유 · 특정 스테이지마다 등장</div><div class="stat-bar-wrap"><div class="stat-row"><div class="stat-label">HP</div><div class="stat-bar"><div class="stat-fill" style="width:100%;background:linear-gradient(90deg,#a855f7,#ec4899);"></div></div></div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="section">
+    <div class="section-label">Monetization</div>
+    <div class="section-title">수익 모델</div>
+    <div class="section-desc">광고 기반 수익 + 프리미엄 재화 IAP. 강제 광고 없이 자연스러운 구간에만 노출.</div>
+    <div class="mono-grid">
+      <div class="mono-row">
+        <div class="mono-card"><div class="mono-icon">🪙</div><div class="mono-title">골드</div><div class="mono-desc">유닛 영구 레벨업에 사용되는 기본 재화.</div><div class="mono-items"><div class="mono-item">스테이지 클리어 시 획득</div><div class="mono-item">광고 시청으로 추가 획득</div></div></div>
+        <div class="mono-card"><div class="mono-icon">💎</div><div class="mono-title">젬</div><div class="mono-desc">프리미엄 재화. 특별 아이템 등에 사용.</div><div class="mono-items"><div class="mono-item">광고 시청으로 획득</div><div class="mono-item">IAP로 직접 구매</div></div></div>
+      </div>
+      <div class="mono-card"><div class="mono-icon">📺</div><div class="mono-title">광고 노출 구간</div><div class="mono-desc">유저 경험을 해치지 않는 자연스러운 구간에만 광고 배치.</div><div class="mono-items"><div class="mono-item">스테이지 클리어 후 보상 2배</div><div class="mono-item">스테이지 실패 시 부활</div><div class="mono-item">골드 추가 획득</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="section">
+    <div class="section-label">Future Plan</div>
+    <div class="section-title">로그라이크 요소</div>
+    <div class="section-desc">핵심 루프 완성 후 추가 예정인 확장 요소.</div>
+    <div class="rogue-card">
+      <div class="rogue-label">추후 추가 예정</div>
+      <div class="rogue-title">스테이지 내 랜덤 이벤트</div>
+      <div class="rogue-desc">매 스테이지마다 랜덤한 변수를 추가해 동일한 스테이지도 매번 다른 경험을 제공한다. 핵심 게임플레이를 해치지 않는 선에서 양념 수준으로 적용할 예정.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">Merge Defence GDD v0.1</div>
+    <div class="footer-right">2026 · 1인 개발</div>
+  </div>
+
+</div>
+</body>
+</html>

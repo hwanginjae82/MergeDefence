@@ -1,0 +1,83 @@
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[1m[33m[WARNING][0m WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'apply_rope_split_half', 'apply_rope_split_half1', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'gemv_awq_w4a16', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'stochastic_rounding_fp8']}
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'apply_rope_split_half', 'apply_rope_split_half1', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'gemv_awq_w4a16', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'scaled_mm_svdquant_w4a4', 'stochastic_rounding_fp8']}
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 12282 MB, total RAM 31864 MB
+[32m[INFO][0m pytorch version: 2.12.0+cu126
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA GeForce RTX 4070 Ti : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 12745.0
+[32m[INFO][0m Using pytorch attention
+aimdo: src-win/cuda-detour.c:38:INFO:aimdo_setup_hooks: installing 6 hooks
+aimdo: src-win/cuda-detour.c:28:DEBUG:install_hook_entries: hooks successfully installed
+aimdo: src-win/shmem-detect.c:80:INFO:comfy-aimdo WDDM adapter match: NVIDIA GeForce RTX 4070 Ti runtime_luid=00000000:0000f565 dxgi_luid=00000000:0000f565
+aimdo: src/control.c:248:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 4070 Ti (VRAM: 12281 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m Python version: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+[32m[INFO][0m ComfyUI version: 0.25.0
+[32m[INFO][0m comfy-aimdo version: 0.4.10
+[32m[INFO][0m comfy-kitchen version: 0.2.10
+[32m[INFO][0m comfyui-frontend-package version: 1.45.15
+[32m[INFO][0m comfyui-workflow-templates version: 0.10.0
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.4
+[32m[INFO][0m comfy-kitchen version: 0.2.10
+[32m[INFO][0m comfy-aimdo version: 0.4.10
+[32m[INFO][0m [Prompt Server] web root: A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\comfyui_frontend_package\static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.0 seconds: A:\AI\ComfyUI_windows_portable\ComfyUI\custom_nodes\websocket_image_save.py
+[32m[INFO][0m    0.0 seconds: A:\AI\ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI_essentials
+[32m[INFO][0m    1.9 seconds: A:\AI\ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI-Hunyuan3DWrapper
+[32m[INFO][0m 
+[32m[INFO][0m Context impl SQLiteImpl.
+[32m[INFO][0m Will assume non-transactional DDL.
+[32m[INFO][0m Using RAM pressure cache.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:8188
+[32m[INFO][0m got prompt
+A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\transparent_background\gui.py:24: UserWarning: Failed to import flet. Ignore this message when you do not need GUI mode.
+  warnings.warn('Failed to import flet. Ignore this message when you do not need GUI mode.')
+A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\torch\functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\native\TensorShape.cpp:4384.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading weights:   0%|          | 0/372 [00:00<?, ?it/s]Loading weights:   1%|          | 2/372 [00:00<00:57,  6.43it/s]Loading weights:  49%|####9     | 184/372 [00:00<00:00, 576.43it/s]Loading weights:  78%|#######8  | 291/372 [00:00<00:00, 562.59it/s]Loading weights: 100%|##########| 372/372 [00:00<00:00, 490.03it/s]
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/372 [00:00<?, ?it/s][ALoading weights: 100%|##########| 372/372 [00:00<00:00, 8570.15it/s]
+Loading pipeline components...:  50%|#####     | 3/6 [00:00<00:00, 18.10it/s]Windows fatal exception: access violation
+
+Stack (most recent call first):
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\torch\storage.py", line 471 in __getitem__
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\safetensors\torch.py", line 360 in load_file
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\diffusers\models\model_loading_utils.py", line 177 in load_state_dict
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\diffusers\models\modeling_utils.py", line 1361 in from_pretrained
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88 in _inner_fn
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\diffusers\pipelines\pipeline_loading_utils.py", line 910 in load_sub_model
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\diffusers\pipelines\pipeline_utils.py", line 1057 in from_pretrained
+  File "A:\AI\ComfyUI_windows_portable\python_embeded\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88 in _inner_fn
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI-Hunyuan3DWrapper\nodes.py", line 280 in loadmodel
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\execution.py", line 303 in process_inputs
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\execution.py", line 315 in _async_map_node_over_list
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\execution.py", line 341 in get_output_data
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\execution.py", line 542 in execute
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\execution.py", line 784 in execute_async
+  File "asyncio\events.py", line 88 in _run
+  File "asyncio\base_events.py", line 1999 in _run_once
+  File "asyncio\base_events.py", line 645 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 678 in run_until_complete
+  File "asyncio\runners.py", line 118 in run
+  File "asyncio\runners.py", line 195 in run
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\execution.py", line 724 in execute
+  File "A:\AI\ComfyUI_windows_portable\ComfyUI\main.py", line 351 in prompt_worker
+  File "threading.py", line 1012 in run
+  File "threading.py", line 1075 in _bootstrap_inner
+  File "threading.py", line 1032 in _bootstrap
